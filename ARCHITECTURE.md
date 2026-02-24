@@ -190,7 +190,7 @@ Validator.run_epoch(epoch: int)
 ├── STEP 7 ─ SLASHING
 │   SlashingEngine.record_scores(epoch, composite_scores)
 │   SlashingEngine.evaluate(epoch, scores, collusion_pairs)
-│   │   ├── CHECK 1: Collapse  → score_drop ≥ 0.35 between epochs
+│   │   ├── CHECK 1: Collapse  → score_drop ≥ μ + kσ (volatility-adjusted)
 │   │   ├── CHECK 2: Collusion → similarity ≥ 0.92
 │   │   └── CHECK 3: Exploit   → last 3 scores all >0.85 & Var < 1e-4
 │   └── Returns: List[SlashEvent]
@@ -277,7 +277,7 @@ Single source of truth for all tuneable parameters. All dataclasses are `frozen=
 | Config Class | Parameters | Purpose |
 |---|---|---|
 | `ScoringWeights` | α=0.40, β=0.25, γ=0.20, δ=0.15 | Composite score weights |
-| `SlashingConfig` | collapse=0.35, collusion=0.92, exploit_limit=3, slash_frac=0.50 | Slashing thresholds |
+| `SlashingConfig` | collapse=μ+kσ (default k=2), collusion=0.92, exploit_limit=3, slash_frac=0.50 | Slashing thresholds |
 | `DiversityConfig` | similarity=0.85, penalty_scale=0.30 | Diversity enforcement |
 | `EconomicsConfig` | pool=1.0, min_stake=0.0, smoothing=0.1 | Reward economics |
 | `TaskConfig` | tasks=20, base_diff=0.5, incr=0.03, max=0.95, categories=6 | Task generation |
@@ -337,7 +337,7 @@ Also exposes `detect_collusion_pairs()` which returns `(uid_a, uid_b, similarity
 
 Three independent checks per epoch:
 
-1. **Collapse:** `prev_score − current_score ≥ 0.35`
+1. **Collapse:** `prev_score − current_score ≥ μ + kσ` (rolling historical volatility-adjusted)
 2. **Collusion:** Cosine similarity ≥ 0.92 (fed from diversity.py)
 3. **Exploit pattern:** Last 3 scores all > 0.85 AND Var < 1e-4
 
@@ -486,7 +486,7 @@ EpochRewardReport
     │  │              │ │ │            │ │ ├─ No → skip    │
     │  ├─ Yes:        │ │ ├─ No →skip  │ │ │               │
     │  │  prev−curr   │ │ │            │ │ ├─ Yes:         │
-    │  │  ≥ 0.35?     │ │ ├─ Yes:      │ │ │  All 3 >0.85 │
+    │  │  ≥ μ+kσ?     │ │ ├─ Yes:      │ │ │  All 3 >0.85 │
     │  │  │           │ │ │  Slash     │ │ │  AND          │
     │  │  ├─ No →skip │ │ │  BOTH      │ │ │  Var < 1e-4?  │
     │  │  │           │ │ │  miners    │ │ │  │            │
@@ -645,6 +645,6 @@ EpochResult
 ---
 
 <p align="center">
-  <em>This document reflects the actual implementation as of commit <code>716bc3b</code>.</em><br/>
+  <em>This document reflects the actual implementation as of the latest commit on <code>main</code>.</em><br/>
   <strong>TAU Subnet</strong> — Architecture Reference
 </p>
