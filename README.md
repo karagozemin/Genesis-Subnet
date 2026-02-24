@@ -4,7 +4,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Subnet Status](https://img.shields.io/badge/status-prototype-orange.svg)]()
+[![Subnet Status](https://img.shields.io/badge/status-research--prototype-blue.svg)]()
 
 ---
 
@@ -226,11 +226,11 @@ which converges to a model that maximises *expected generalisation* rather than 
 | **Inflate confidence** | — | $P_i$ penalty reduces score |
 | **Copy another miner** | Match top score | Collusion detection → slash |
 | **Register Sybils** | Multiple reward slots | Diversity penalty + collusion slash |
-| **Game the seed** | Predict tasks | Deterministic scoring leaves no margin |
+| **Game the seed** | Predict tasks | Epoch seed is hash-derived and not miner-controllable, eliminating strategic seed exploitation |
 
 ### 5.3 Incentive Compatibility
 
-The mechanism is *incentive compatible* in the sense of Myerson (1981): truth-telling (honest inference) weakly dominates all other strategies for every miner, regardless of what other miners do.
+The mechanism *aligns incentives in the spirit of* Myerson (1981): truth-telling (honest inference) weakly dominates all other strategies for every miner, regardless of what other miners do.
 
 The key properties:
 
