@@ -1,6 +1,12 @@
-# TAU: Proof-of-Generalization Subnet
+<p align="center">
+  <img src="assets/tau-logo.png" alt="TAU Subnet Logo" width="200" />
+</p>
 
-> **A Bittensor-native subnet that measures model generalization under distribution shift using adaptive adversarial task generation and deterministic economic scoring.**
+<h1 align="center">TAU: Proof-of-Generalization Subnet</h1>
+
+<p align="center">
+  <strong>A Bittensor-native subnet that measures model generalization under distribution shift using adaptive adversarial task generation and deterministic economic scoring.</strong>
+</p>
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -393,6 +399,7 @@ python -m pytest tests/test_scoring.py -v
 ---
 
 <p align="center">
+  <img src="assets/tau-logo.png" alt="TAU" width="80" /><br/>
   <strong>TAU Subnet</strong> — Proof of Generalization<br/>
   <em>Because intelligence is not memorization.</em>
 </p>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/tau-logo.png" alt="TAU Subnet Logo" width="160" />
+</p>
+
 # TAU Subnet — System Architecture
 
 > Canonical reference for the internal design of the TAU: Proof-of-Generalization subnet.
@@ -645,6 +649,7 @@ EpochResult
 ---
 
 <p align="center">
+  <img src="assets/tau-logo.png" alt="TAU" width="64" /><br/>
   <em>This document reflects the actual implementation as of the latest commit on <code>main</code>.</em><br/>
   <strong>TAU Subnet</strong> — Architecture Reference
 </p>
